@@ -2,21 +2,15 @@ pluginManagement {
     repositories {
         mavenCentral()
         gradlePluginPortal()
-        maven("https://mvn.siredvin.site/minecraft") {
-            name = "SirEdvin's Minecraft repository"
-            content {
-                includeGroup("net.minecraftforge")
-                includeGroup("net.minecraftforge.gradle")
-                includeGroup("org.parchmentmc")
-                includeGroup("org.parchmentmc.feather")
-                includeGroup("org.parchmentmc.data")
-                includeGroup("org.spongepowered")
-                includeGroup("org.spongepowered.gradle.vanilla")
-                includeGroup("net.fabricmc")
-                includeGroup("fabric-loom")
-                includeGroupByRegex("site.siredvin.*")
-            }
+        maven("https://maven.fabricmc.net/")
+        maven("https://repo.repsy.io/siredvin/default") {
+            name = "Repsy"
+            content { includeGroupByRegex("site.siredvin.*") }
         }
+        maven("https://maven.minecraftforge.net/")
+        maven("https://maven.neoforged.net/releases/")
+        maven("https://maven.parchmentmc.org/")
+        maven("https://repo.spongepowered.org/repository/maven-public/")
     }
 
     resolutionStrategy {
@@ -24,18 +18,41 @@ pluginManagement {
             if (requested.id.id == "org.spongepowered.mixin") {
                 useModule("org.spongepowered:mixingradle:${requested.version}")
             }
+            if (requested.id.id.startsWith("site.siredvin.")) {
+                useModule("site.siredvin:modding-buildenv:${requested.version}")
+            }
         }
     }
 }
 
-val minecraftVersion: String by settings
-rootProject.name = "SmartHomeAppliances $minecraftVersion"
+plugins {
+    id("dev.kikugie.stonecutter") version "0.9.8"
+}
+
+dependencyResolutionManagement {
+    versionCatalogs {
+        create("libs121") { from(files("gradle/libs121.versions.toml")) }
+    }
+}
+
+rootProject.name = "SmartHomeAppliances"
 
 include(":core")
 include(":forge")
 include(":fabric")
 
-
 for (project in rootProject.children) {
     project.projectDir = file("projects/${project.name}")
+}
+
+stonecutter {
+    create("core", "fabric", "forge") {
+        versions(*providers.gradleProperty("maintainedMinecraftVersions").get().split(',').toTypedArray())
+        vcsVersion = "1.20.1"
+    }
+}
+
+for (version in providers.gradleProperty("maintainedMinecraftVersions").get().split(',')) {
+    val node = project(":forge:$version")
+    node.buildFileName = rootDir.resolve("gradle/forge-$version.gradle.kts").relativeTo(node.projectDir).path
 }

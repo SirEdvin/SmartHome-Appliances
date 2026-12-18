@@ -7,9 +7,8 @@ plugins {
     id("site.siredvin.mod-publishing")
 }
 
-val modVersion: String by extra
-val minecraftVersion: String by extra
-val modBaseName: String by extra
+val minecraftVersion = sc.current.version
+val is121 = sc.current.parsed >= "1.21"
 
 baseShaking {
     projectPart.set("fabric")
@@ -18,67 +17,38 @@ baseShaking {
 }
 
 fabricShaking {
-    commonProjectName.set("core")
-<<<<<<< HEAD
-    accessWidener.set(project(":core").file("src/main/resources/template.accesswidener"))
-=======
-    accessWidener.set(project(":core").file("src/main/resources/smarthome_appliances.accesswidener"))
->>>>>>> 1.21
-    extraVersionMappings.set(
+    commonProjectName.set("core:$minecraftVersion")
+    accessWidener.set(rootProject.file("projects/core/src/main/resources/smarthome_appliances.accesswidener"))
+    extraRawVersionMappings.set(
         mapOf(
-            "forgeconfigapiport" to "forgeconfigapirt",
-            "broccolium" to "broccolium",
+            "game" to minecraftVersion,
+            "targetJava" to if (is121) "21" else "17",
+            "broccolium" to if (is121) libs121.versions.broccolium.asProvider().get() else libs.versions.broccolium.asProvider().get(),
         ),
     )
+    stablePlayer.convention(true)
     shake()
 }
 
-repositories {
-    // location of the maven that hosts JEI files since January 2023
-    maven {
-        name = "Jared's maven"
-        url = uri("https://maven.blamejared.com/")
-        content {
-            includeGroup("mezz.jei")
-        }
-    }
-    maven {
-        name = "ModMenu maven"
-        url = uri("https://maven.terraformersmc.com/releases")
-        content {
-            includeGroup("com.terraformersmc")
-        }
-    }
+loom.runs.named("data") {
+    property("fabric-api.datagen.output-dir", layout.buildDirectory.dir("datagen").get().asFile.absolutePath)
 }
 
 dependencies {
-    implementation(libs.bundles.kotlin)
+    implementation(if (is121) libs121.bundles.kotlin else libs.bundles.kotlin)
 
-    modImplementation(libs.bundles.fabric.core)
-    modImplementation(libs.bundles.fabric.base) {
-        isTransitive = false
+    modImplementation(if (is121) libs121.bundles.fabric.core else libs.bundles.fabric.core)
+    val broccolium = if (is121) libs121.broccolium.fabric else libs.broccolium.fabric
+    modImplementation(broccolium) { isTransitive = false }
+    include(broccolium) { isTransitive = false }
+    modRuntimeOnly(if (is121) libs121.rei.fabric else libs.rei.fabric) {
+        exclude("net.fabricmc.fabric-api")
+        exclude("net.fabricmc", "fabric-loader")
     }
-    modImplementation(libs.bundles.fabric.include) {
-        isTransitive = false
-    }
-    include(libs.bundles.fabric.include)
-
-    modRuntimeOnly(libs.bundles.externalMods.fabric.runtime) {
-        isTransitive = false
-    }
-}
-
-modPublishing {
-    output.set(tasks.remapJar)
-    requiredDependencies.set(
-        listOf(
-            "fabric-language-kotlin",
-        ),
-    )
-    shake()
 }
 
 publishingShaking {
+    shake()
     project.publishing {
         publications {
             named<MavenPublication>("maven") {

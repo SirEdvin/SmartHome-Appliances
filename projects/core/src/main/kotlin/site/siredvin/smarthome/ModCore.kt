@@ -1,5 +1,6 @@
 package site.siredvin.smarthome
 
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.DyeColor
 import org.apache.logging.log4j.LogManager
@@ -12,6 +13,14 @@ import site.siredvin.smarthome.xplat.ModRecipeIngredients
 
 object ModCore {
     const val MOD_ID = "smarthome_appliances"
+
+    fun id(path: String, namespace: String = MOD_ID): ResourceLocation {
+        //? if <1.21 {
+        return ResourceLocation(namespace, path)
+        //? } else {
+        /*return ResourceLocation.fromNamespaceAndPath(namespace, path)
+        *///? }
+    }
 
     val LOGGER: Logger = LogManager.getLogger(MOD_ID)
 

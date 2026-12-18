@@ -1,0 +1,15 @@
+{
+  "type": "smarthome_appliances:colored",
+  "color": "pink",
+  "ingredients": [
+    {
+      "item": "smarthome_appliances:led_panel"
+    },
+    {
+      "item": "minecraft:pink_dye"
+    }
+  ],
+  "result": {
+    "item": "smarthome_appliances:led_panel"
+  }
+}

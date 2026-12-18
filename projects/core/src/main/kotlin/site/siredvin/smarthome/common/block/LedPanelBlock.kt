@@ -28,25 +28,16 @@ class LedPanelBlock : ColoredLightBlock() {
         builder.add(FORM)
     }
 
-    @Deprecated("Deprecated in Java")
-    @Suppress("DEPRECATION", "KotlinRedundantDiagnosticSuppress")
-    override fun mirror(state: BlockState, mirror: Mirror): BlockState = state.rotate(
-        mirror.getRotation(
-            state.getValue(
-                LampBlock.FACING,
-            ),
-        ),
-    )
+    private fun transform(state: BlockState, map: (net.minecraft.core.Direction) -> net.minecraft.core.Direction): BlockState {
+        val directions = state.getValue(FORM).directions.map(map).toTypedArray()
+        return state.setValue(FORM, checkNotNull(LedPanelForm.searchForm(*directions)))
+    }
 
     @Deprecated("Deprecated in Java")
-    override fun rotate(state: BlockState, rotation: Rotation): BlockState = state.setValue(
-        LampBlock.FACING,
-        rotation.rotate(
-            state.getValue(
-                LampBlock.FACING,
-            ),
-        ),
-    )
+    override fun mirror(state: BlockState, mirror: Mirror): BlockState = transform(state, mirror::mirror)
+
+    @Deprecated("Deprecated in Java")
+    override fun rotate(state: BlockState, rotation: Rotation): BlockState = transform(state, rotation::rotate)
 
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState? = defaultBlockState().setValue(FORM, LedPanelForm.searchForm(context.clickedFace)!!)
 

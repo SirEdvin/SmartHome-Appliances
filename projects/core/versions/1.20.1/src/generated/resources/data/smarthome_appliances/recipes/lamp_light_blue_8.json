@@ -1,0 +1,37 @@
+{
+  "type": "smarthome_appliances:colored",
+  "color": "light_blue",
+  "ingredients": [
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "minecraft:light_blue_dye"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "item": "smarthome_appliances:lamp"
+  }
+}

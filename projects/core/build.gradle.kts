@@ -4,29 +4,23 @@ plugins {
     id("site.siredvin.publishing")
 }
 
-val modVersion: String by extra
-val minecraftVersion: String by extra
-val modBaseName: String by extra
+val is121 = sc.current.parsed >= "1.21"
 
 baseShaking {
     projectPart.set("common")
-    integrationRepositories.set(true)
     shake()
 }
 
 vanillaShaking {
-    accessWideners.add("src/main/resources/smarthome_appliances-common.accesswidener")
-    accessWideners.add("src/main/resources/smarthome_appliances.accesswidener")
+    accessWideners.add(rootProject.file("projects/core/src/main/resources/smarthome_appliances-common.accesswidener").absolutePath)
+    accessWideners.add(rootProject.file("projects/core/src/main/resources/smarthome_appliances.accesswidener").absolutePath)
     shake()
 }
 
 dependencies {
-    implementation(libs.bundles.kotlin)
-//    implementation(libs.bundles.cccommon)
-    implementation(libs.bundles.common)
-    api(libs.bundles.apicommon)
+    implementation(if (is121) libs121.bundles.kotlin else libs.bundles.kotlin)
+    implementation(if (is121) libs121.broccolium.core else libs.broccolium.core)
+    api(if (is121) libs121.common.config else libs.common.config)
 }
 
-publishingShaking {
-    shake()
-}
+publishingShaking { shake() }

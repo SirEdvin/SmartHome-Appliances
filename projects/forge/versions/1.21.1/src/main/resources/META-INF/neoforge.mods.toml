@@ -1,0 +1,36 @@
+modLoader="kotlinforforge"
+loaderVersion="[5,)"
+license="MIT"
+issueTrackerURL="https://github.com/SirEdvin/SmartHome-Appliances/issues"
+
+[[mods]]
+modId="smarthome_appliances"
+version="${file.jarVersion}"
+displayName="SmartHome Appliances"
+displayURL="https://github.com/SirEdvin/SmartHome-Appliances/"
+logoFile="pack.png"
+authors="SirEdvin"
+description='''
+Wireless lights, switches and LED panels.
+'''
+
+[[dependencies.smarthome_appliances]]
+modId="neoforge"
+type="required"
+versionRange="[${neoforgeVersion},21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.smarthome_appliances]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.smarthome_appliances]]
+modId="broccolium"
+type="required"
+versionRange="[${broccoliumVersion},)"
+ordering="AFTER"
+side="BOTH"

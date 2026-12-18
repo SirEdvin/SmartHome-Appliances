@@ -24,7 +24,7 @@ object ModBlockModelProvider {
     private val ONE = TextureSlot.create("1")
 
     private val LED_PANEL_MODEL_TEMPLATE = ModelTemplate(
-        Optional.of(ResourceLocation.fromNamespaceAndPath(ModCore.MOD_ID, "block/led_panel")),
+        Optional.of(ModCore.id("block/led_panel")),
         Optional.empty(),
         ZERO,
         ONE,
@@ -32,7 +32,7 @@ object ModBlockModelProvider {
     )
 
     private val LED_PANEL_TWO_SIDE_MODEL_TEMPLATE = ModelTemplate(
-        Optional.of(ResourceLocation.fromNamespaceAndPath(ModCore.MOD_ID, "block/led_panel_two_side")),
+        Optional.of(ModCore.id("block/led_panel_two_side")),
         Optional.empty(),
         ZERO,
         ONE,
@@ -40,7 +40,7 @@ object ModBlockModelProvider {
     )
 
     private val LED_PANEL_TWO_SIDE_SIDE_MODEL_TEMPLATE = ModelTemplate(
-        Optional.of(ResourceLocation.fromNamespaceAndPath(ModCore.MOD_ID, "block/led_panel_two_side_side")),
+        Optional.of(ModCore.id("block/led_panel_two_side_side")),
         Optional.empty(),
         ZERO,
         ONE,
@@ -48,7 +48,7 @@ object ModBlockModelProvider {
     )
 
     private val LED_PANEL_THREE_SIDE_MODEL_TEMPLATE = ModelTemplate(
-        Optional.of(ResourceLocation.fromNamespaceAndPath(ModCore.MOD_ID, "block/led_panel_three_side")),
+        Optional.of(ModCore.id("block/led_panel_three_side")),
         Optional.empty(),
         ZERO,
         ONE,
@@ -143,7 +143,7 @@ object ModBlockModelProvider {
         generators.delegateItemModel(block, ModelLocationUtils.getModelLocation(block))
     }
 
-    private fun panelBlock(generators: BlockModelGenerators, block: Block, fillingTexture: ResourceLocation = ResourceLocation.fromNamespaceAndPath(ModCore.MOD_ID, "block/smooth_stone")) {
+    private fun panelBlock(generators: BlockModelGenerators, block: Block, fillingTexture: ResourceLocation = ModCore.id("block/smooth_stone")) {
         val onMapping = TextureMapping()
         val offMapping = TextureMapping()
         onMapping.put(ONE, TextureMapping.getBlockTexture(block, "_on"))
@@ -295,6 +295,6 @@ object ModBlockModelProvider {
         lampBlock(generators)
         switchBlock(generators)
         panelBlock(generators, ModBlocks.LED_PANEL.get())
-        panelBlock(generators, ModBlocks.SMOOTH_LED_PANEL.get(), fillingTexture = ResourceLocation.withDefaultNamespace("block/iron_block"))
+        panelBlock(generators, ModBlocks.SMOOTH_LED_PANEL.get(), fillingTexture = ModCore.id("block/iron_block", "minecraft"))
     }
 }

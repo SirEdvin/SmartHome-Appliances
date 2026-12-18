@@ -1,11 +1,13 @@
 package site.siredvin.smarthome.common.block
 
-import com.mojang.serialization.MapCodec
-import com.mojang.serialization.codecs.RecordCodecBuilder
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.ItemInteractionResult
+//? if <1.21 {
+import net.minecraft.world.InteractionResult as ItemInteractionResult
+//? } else {
+/*import net.minecraft.world.ItemInteractionResult
+*///? }
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.context.BlockPlaceContext
@@ -13,7 +15,6 @@ import net.minecraft.world.level.BlockGetter
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.*
 import net.minecraft.world.level.block.entity.BlockEntity
-import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
@@ -22,8 +23,6 @@ import net.minecraft.world.phys.shapes.CollisionContext
 import net.minecraft.world.phys.shapes.Shapes
 import net.minecraft.world.phys.shapes.VoxelShape
 import site.siredvin.broccolium.modules.base.block.BaseNBTBlock
-import site.siredvin.broccolium.modules.base.codec.BlockCodec
-import site.siredvin.broccolium.modules.base.codec.BlockCodec.blockEntityCodec
 import site.siredvin.broccolium.modules.base.util.BlockUtil
 import site.siredvin.smarthome.common.blockentity.SwitchBlockEntity
 import site.siredvin.smarthome.common.setup.ModBlockEntityTypes
@@ -73,14 +72,8 @@ class SwitchBlock : BaseNBTBlock<SwitchBlockEntity>(false, BlockUtil.decoration(
 
     override fun getStateForPlacement(context: BlockPlaceContext): BlockState = defaultBlockState().setValue(LampBlock.FACING, context.clickedFace)
 
-    override fun codec(): MapCodec<SwitchBlock> {
-        return RecordCodecBuilder.mapCodec {
-            return@mapCodec it.group(
-                blockEntityCodec<SwitchBlock, BlockEntityType<SwitchBlockEntity>, SwitchBlockEntity> { ModBlockEntityTypes.SWITCH },
-                BlockCodec.propertiesCodec<SwitchBlock>(),
-            ).apply(it) { _, _ -> SwitchBlock() }
-        }
-    }
+    //? if >=1.21
+    //override fun codec(): com.mojang.serialization.MapCodec<SwitchBlock> = simpleCodec { SwitchBlock() }
 
     override fun createItemStack(): ItemStack = ModBlocks.SWITCH.get().asItem().defaultInstance
 
@@ -115,7 +108,18 @@ class SwitchBlock : BaseNBTBlock<SwitchBlockEntity>(false, BlockUtil.decoration(
         else -> SWITCH
     }
 
-    override fun useItemOn(
+    //? if <1.21 {
+    @Deprecated("Deprecated in Java")
+    override fun use(
+        blockState: BlockState,
+        level: Level,
+        blockPos: BlockPos,
+        player: Player,
+        hand: InteractionHand,
+        blockHitResult: BlockHitResult,
+    ): ItemInteractionResult {
+        //? } else {
+    /*override fun useItemOn(
         itemStack: ItemStack,
         blockState: BlockState,
         level: Level,
@@ -124,8 +128,9 @@ class SwitchBlock : BaseNBTBlock<SwitchBlockEntity>(false, BlockUtil.decoration(
         hand: InteractionHand,
         blockHitResult: BlockHitResult,
     ): ItemInteractionResult {
+        *///? }
         val blockEntity = level.getBlockEntity(blockPos) as? SwitchBlockEntity ?: return ItemInteractionResult.FAIL
-        blockEntity.switch(player, level)
+        if (!level.isClientSide) blockEntity.switch(player, level)
         return ItemInteractionResult.SUCCESS
     }
 }

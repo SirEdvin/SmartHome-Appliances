@@ -35,3 +35,5 @@ run/
 
 .env
 UnlimitedPeripheralWorks-*
+
+**/src/generated/resources/.cache/

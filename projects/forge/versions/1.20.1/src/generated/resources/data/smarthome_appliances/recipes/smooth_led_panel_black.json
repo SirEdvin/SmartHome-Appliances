@@ -1,0 +1,15 @@
+{
+  "type": "smarthome_appliances:colored",
+  "color": "black",
+  "ingredients": [
+    {
+      "type": "forge:nbt",
+      "count": 1,
+      "item": "smarthome_appliances:led_panel",
+      "nbt": "{BlockStateTag:{color:\"black\"}}"
+    }
+  ],
+  "result": {
+    "item": "smarthome_appliances:smooth_led_panel"
+  }
+}
