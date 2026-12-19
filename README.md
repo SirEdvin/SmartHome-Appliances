@@ -4,7 +4,7 @@ Wireless switches, lamps, LED panels and smooth LED panels. Crouch and use the s
 
 ## Build and run
 
-Launch the wrapper with **JDK 25** and install the Java 17 and 21 toolchains. The launcher is not the game's runtime. Stonecutter 0.9.8 uses the same two game versions in `core`, `fabric` and `forge`. The `forge` tree selects separate ModDevGradle scripts, not a Forge compatibility layer on 1.21.1.
+Launch the wrapper with **JDK 25** and install the Java 17 and 21 toolchains. The launcher is not the game's runtime. Stonecutter 0.10.1 uses the same two game versions in `core`, `fabric` and `forge`. The `forge` tree selects separate ModDevGradle scripts, not a Forge compatibility layer on 1.21.1.
 
 | Game | Java | Loader | Gradle project | Production task |
 | --- | --- | --- | --- | --- |
