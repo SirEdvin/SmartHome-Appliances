@@ -1,0 +1,15 @@
+{
+  "type": "smarthome_appliances:colored",
+  "color": "white",
+  "ingredients": [
+    {
+      "item": "smarthome_appliances:led_panel"
+    },
+    {
+      "item": "minecraft:white_dye"
+    }
+  ],
+  "result": {
+    "item": "smarthome_appliances:led_panel"
+  }
+}

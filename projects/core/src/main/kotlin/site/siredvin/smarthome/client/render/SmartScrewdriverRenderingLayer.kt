@@ -9,13 +9,10 @@ import net.minecraft.client.renderer.LevelRenderer
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.client.renderer.RenderType
 import net.minecraft.core.BlockPos
-import net.minecraft.core.component.DataComponents
-import net.minecraft.nbt.NbtUtils
-import net.minecraft.world.item.component.CustomData
 import net.minecraft.world.phys.Vec3
 import site.siredvin.broccolium.modules.base.ext.toVec3
 import site.siredvin.smarthome.common.blockentity.SwitchBlockEntity
-import site.siredvin.smarthome.common.item.SmartScrewdriver
+import site.siredvin.smarthome.common.item.target
 import site.siredvin.smarthome.common.setup.ModItems
 import kotlin.math.min
 
@@ -44,12 +41,20 @@ object SmartScrewdriverRenderingLayer {
         if (lineTo != null) {
             val buffer = bufferSource.getBuffer(RenderType.lines())
             val centerPoint = blockPos.toVec3().add(box.center)
-            buffer.addVertex(pose.last().pose(), centerPoint.x.toFloat(), centerPoint.y.toFloat(), centerPoint.z.toFloat())
-                .setColor(BLUE_COLOR[0], BLUE_COLOR[1], BLUE_COLOR[2], BLUE_COLOR[3]) // Color (Red) and alpha
-                .setNormal(pose.last(), 0.0F, 1.0F, 0.0F) // Normal vector
-            buffer.addVertex(pose.last().pose(), lineTo.x.toFloat(), lineTo.y.toFloat(), lineTo.z.toFloat())
-                .setColor(BLUE_COLOR[0], BLUE_COLOR[1], BLUE_COLOR[2], BLUE_COLOR[3]) // Color (Red) and alpha
-                .setNormal(pose.last(), 0.0F, 1.0F, 0.0F) // Normal vector
+            for (point in listOf(centerPoint, lineTo)) {
+                val x = point.x.toFloat()
+                val y = point.y.toFloat()
+                val z = point.z.toFloat()
+                //? if <1.21 {
+                buffer.vertex(pose.last().pose(), x, y, z)
+                    .color(BLUE_COLOR[0], BLUE_COLOR[1], BLUE_COLOR[2], BLUE_COLOR[3])
+                    .normal(pose.last().normal(), 0.0F, 1.0F, 0.0F).endVertex()
+                //? } else {
+                /*buffer.addVertex(pose.last().pose(), x, y, z)
+                    .setColor(BLUE_COLOR[0], BLUE_COLOR[1], BLUE_COLOR[2], BLUE_COLOR[3])
+                    .setNormal(pose.last(), 0.0F, 1.0F, 0.0F)
+                *///? }
+            }
         }
         pose.popPose()
         RenderSystem.disableBlend()
@@ -60,15 +65,13 @@ object SmartScrewdriverRenderingLayer {
         val minecraft = Minecraft.getInstance()
         val selectedItem = minecraft.player?.inventory?.getSelected()
         if (selectedItem != null && selectedItem.`is`(ModItems.SMART_SCREWDRIVER.get())) {
-            val selectedBlock = NbtUtils.readBlockPos(selectedItem.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag(), SmartScrewdriver.TARGET_BLOCK_TAG)
-            if (selectedBlock.isPresent) {
-                renderTargetBlockBox(pose, bufferSource, level, selectedBlock.get(), camera)
-                val blockEntity = level.getBlockEntity(selectedBlock.get())
-                if (blockEntity is SwitchBlockEntity) {
-                    val center = blockEntity.blockPos.toVec3().add(blockEntity.blockState.getShape(level, blockEntity.blockPos).bounds().center)
-                    blockEntity.connectedBlocks.forEach {
-                        renderTargetBlockBox(pose, bufferSource, level, it, camera, color = GREEN_COLOR, lineTo = center)
-                    }
+            val selectedBlock = selectedItem.target() ?: return
+            renderTargetBlockBox(pose, bufferSource, level, selectedBlock, camera)
+            val blockEntity = level.getBlockEntity(selectedBlock)
+            if (blockEntity is SwitchBlockEntity) {
+                val center = blockEntity.blockPos.toVec3().add(blockEntity.blockState.getShape(level, blockEntity.blockPos).bounds().center)
+                blockEntity.connectedBlocks.forEach {
+                    renderTargetBlockBox(pose, bufferSource, level, it, camera, color = GREEN_COLOR, lineTo = center)
                 }
             }
         }

@@ -5,14 +5,13 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers
-import net.minecraft.resources.ResourceLocation
 import site.siredvin.smarthome.client.render.SmartScrewdriverRenderingLayer
 
 object FabricModClient : ClientModInitializer {
     override fun onInitializeClient() {
         ModClientCore.onInit()
         ModelLoadingPlugin.register {
-            it.addModels(ModClientCore.EXTRA_MODELS.map { id -> ResourceLocation.fromNamespaceAndPath(ModCore.MOD_ID, id) })
+            ModClientCore.registerExtraModels { model -> it.addModels(model) }
         }
         ClientLifecycleEvents.CLIENT_STARTED.register {
             ModClientCore.registerBlockColors(it.blockColors)

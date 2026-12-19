@@ -4,7 +4,11 @@ import net.minecraft.core.BlockPos
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.InteractionHand
-import net.minecraft.world.ItemInteractionResult
+//? if <1.21 {
+import net.minecraft.world.InteractionResult as ItemInteractionResult
+//? } else {
+/*import net.minecraft.world.ItemInteractionResult
+*///? }
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.DyeItem
@@ -43,7 +47,19 @@ abstract class ColoredLightBlock : BaseItemBlock(BlockUtil.decoration().lightLev
         builder.add(CONNECTED)
     }
 
-    override fun useItemOn(
+    //? if <1.21 {
+    @Deprecated("Deprecated in Java")
+    override fun use(
+        blockState: BlockState,
+        level: Level,
+        blockPos: BlockPos,
+        player: Player,
+        hand: InteractionHand,
+        blockHitResult: BlockHitResult,
+    ): ItemInteractionResult {
+        val itemStack = player.getItemInHand(hand)
+        //? } else {
+    /*override fun useItemOn(
         itemStack: ItemStack,
         blockState: BlockState,
         level: Level,
@@ -52,6 +68,7 @@ abstract class ColoredLightBlock : BaseItemBlock(BlockUtil.decoration().lightLev
         hand: InteractionHand,
         blockHitResult: BlockHitResult,
     ): ItemInteractionResult {
+        *///? }
         val item = itemStack.item
         if (item is DyeItem) {
             level.setBlockAndUpdate(blockPos, blockState.setValue(COLOR, item.dyeColor))

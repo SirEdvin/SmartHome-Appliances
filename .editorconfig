@@ -1,0 +1,9 @@
+root = true
+
+[*.kt]
+# Stonecutter requires //? and comments out the inactive branch.
+ktlint_standard_comment-spacing = disabled
+
+[{BaseItemBlock,ColoredLightBlock,SwitchBlock,ModLootTableProvider,ForgeMod,ForgeModClient}.kt]
+# These import lists contain mutually exclusive Stonecutter branches.
+ktlint_standard_import-ordering = disabled

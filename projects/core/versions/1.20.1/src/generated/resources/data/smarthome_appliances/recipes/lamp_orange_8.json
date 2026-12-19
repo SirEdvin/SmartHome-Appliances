@@ -1,0 +1,37 @@
+{
+  "type": "smarthome_appliances:colored",
+  "color": "orange",
+  "ingredients": [
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "smarthome_appliances:lamp"
+    },
+    {
+      "item": "minecraft:orange_dye"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "item": "smarthome_appliances:lamp"
+  }
+}

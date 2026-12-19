@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.IntArrayTag
 import net.minecraft.nbt.ListTag
-import net.minecraft.nbt.NbtUtils
 import net.minecraft.nbt.Tag
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
@@ -29,6 +28,7 @@ class SwitchBlockEntity(blockPos: BlockPos, blockState: BlockState) : MutableNBT
         get() = internalConnectedBlocks
 
     override fun loadInternalData(data: CompoundTag, state: BlockState?): BlockState {
+        internalConnectedBlocks.clear()
         if (data.contains(CONNECTED_BLOCKS_TAG)) {
             val blocks = data.getList(CONNECTED_BLOCKS_TAG, Tag.TAG_INT_ARRAY.toInt())
             blocks.forEach {
@@ -74,7 +74,8 @@ class SwitchBlockEntity(blockPos: BlockPos, blockState: BlockState) : MutableNBT
 
     fun disconnectAll(level: Level) {
         internalConnectedBlocks.forEach {
-            level.setBlockAndUpdate(it, level.getBlockState(it).setValue(ColoredLightBlock.CONNECTED, false))
+            val state = level.getBlockState(it)
+            if (state.hasProperty(ColoredLightBlock.CONNECTED)) level.setBlockAndUpdate(it, state.setValue(ColoredLightBlock.CONNECTED, false))
         }
         internalConnectedBlocks.clear()
     }
@@ -87,13 +88,9 @@ class SwitchBlockEntity(blockPos: BlockPos, blockState: BlockState) : MutableNBT
     }
 
     override fun saveInternalData(data: CompoundTag): CompoundTag {
-        if (internalConnectedBlocks.isNotEmpty()) {
-            val list = ListTag()
-            internalConnectedBlocks.forEach {
-                list.add(NbtUtils.writeBlockPos(it))
-            }
-            data.put(CONNECTED_BLOCKS_TAG, list)
-        }
+        val list = ListTag()
+        internalConnectedBlocks.forEach { list.add(IntArrayTag(intArrayOf(it.x, it.y, it.z))) }
+        data.put(CONNECTED_BLOCKS_TAG, list)
         return data
     }
 

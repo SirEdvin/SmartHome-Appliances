@@ -1,0 +1,14 @@
+{
+  "type": "smarthome_appliances:colored",
+  "color": "white",
+  "ingredients": [
+    {
+      "type": "forge:nbt",
+      "count": 1,
+      "item": "smarthome_appliances:smooth_led_panel"
+    }
+  ],
+  "result": {
+    "item": "smarthome_appliances:led_panel"
+  }
+}

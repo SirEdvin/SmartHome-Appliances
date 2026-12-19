@@ -1,0 +1,36 @@
+[versions]
+kotlin = "1.9.0"
+kotlin-coroutines = "1.9.0"
+kotlin-atomicfu = "0.20.2"
+broccolium = "2.1.0"
+broccolium-jjar = { require = "[2.1.0]", prefer = "2.1.0" }
+fabric-api = "0.116.14+1.21.1"
+fabric-loader = "0.18.4"
+fabric-kotlin = "1.11.0+kotlin.2.0.0"
+forgeconfigapirt = "21.1.6"
+neoforge = "21.1.265"
+forge-kotlin = "5.9.0"
+parchment = "2024.11.17"
+parchmentMc = "1.21.1"
+jei = "19.27.0.340"
+rei = "16.0.799"
+
+[libraries]
+kotlin-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlin-coroutines" }
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+kotlin-atomicfu = {module = "org.jetbrains.kotlinx:atomicfu-jvm", version.ref = "kotlin-atomicfu"}
+common-config = {module = "fuzs.forgeconfigapiport:forgeconfigapiport-common", version.ref = "forgeconfigapirt"}
+broccolium-core = {module = "site.siredvin:broccolium-common-1.21.1", version.ref = "broccolium"}
+fabric-loader = {module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader"}
+fabric-api = {module = "net.fabricmc.fabric-api:fabric-api", version.ref="fabric-api"}
+fabric-kotlin = {module = "net.fabricmc:fabric-language-kotlin", version.ref = "fabric-kotlin"}
+broccolium-fabric = {module = "site.siredvin:broccolium-fabric-1.21.1", version.ref = "broccolium"}
+forge-kotlin = {module = "thedarkcolour:kotlinforforge-neoforge", version.ref = "forge-kotlin"}
+broccolium-forge = {module = "site.siredvin:broccolium-forge-1.21.1", version.ref = "broccolium"}
+broccolium-jjar-forge = {module = "site.siredvin:broccolium-forge-1.21.1", version.ref = "broccolium-jjar"}
+jei-forge = { module = "mezz.jei:jei-1.21.1-neoforge", version.ref = "jei" }
+rei-fabric = {module = "me.shedaniel:RoughlyEnoughItems-fabric", version.ref = "rei"}
+
+[bundles]
+kotlin = ["kotlin-stdlib", "kotlin-coroutines", "kotlin-atomicfu"]
+fabric-core = ["fabric-api", "fabric-kotlin", "fabric-loader"]

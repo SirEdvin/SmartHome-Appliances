@@ -2,7 +2,11 @@ package site.siredvin.smarthome.data
 
 import net.minecraft.data.loot.LootTableProvider
 import net.minecraft.data.loot.LootTableSubProvider
-import net.minecraft.resources.ResourceKey
+//? if <1.21 {
+import net.minecraft.resources.ResourceLocation
+//? } else {
+/*import net.minecraft.resources.ResourceKey
+*///? }
 import net.minecraft.world.level.storage.loot.LootTable
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets
 import site.siredvin.broccolium.modules.data.loot.LootTableHelper
@@ -19,7 +23,11 @@ object ModLootTableProvider {
         }, LootContextParamSets.BLOCK),
     )
 
-    fun registerBlocks(@Suppress("UNUSED_PARAMETER") consumer: BiConsumer<ResourceKey<LootTable>, LootTable.Builder>) {
+    //? if <1.21 {
+    fun registerBlocks(@Suppress("UNUSED_PARAMETER") consumer: BiConsumer<ResourceLocation, LootTable.Builder>) {
+        //? } else {
+        /*fun registerBlocks(@Suppress("UNUSED_PARAMETER") consumer: BiConsumer<ResourceKey<LootTable>, LootTable.Builder>) {
+        *///? }
         val lootTable = LootTableHelper(ModPlatform.holder)
         lootTable.computedDrop(ModBlocks.LAMP)
         lootTable.computedDrop(ModBlocks.SWITCH)

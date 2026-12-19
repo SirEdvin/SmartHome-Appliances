@@ -1,0 +1,16 @@
+{
+  "type": "smarthome_appliances:colored",
+  "color": "white",
+  "ingredients": [
+    {
+      "fabric:type": "fabric:nbt",
+      "base": {
+        "item": "smarthome_appliances:smooth_led_panel"
+      },
+      "strict": true
+    }
+  ],
+  "result": {
+    "item": "smarthome_appliances:led_panel"
+  }
+}

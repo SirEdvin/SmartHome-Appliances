@@ -18,20 +18,17 @@ object ModClientCore {
     val EXTRA_MODELS = emptyArray<String>()
 
     fun registerExtraModels(register: Consumer<ResourceLocation>) {
-        EXTRA_MODELS.forEach { register.accept(ResourceLocation.fromNamespaceAndPath(ModCore.MOD_ID, it)) }
+        EXTRA_MODELS.forEach { register.accept(ModCore.id(it)) }
     }
 
-    fun registerBlockColors(blockColors: BlockColors) {
-        blockColors.register(LightBlockColor, ModBlocks.LAMP.get())
-        blockColors.register(LightBlockColor, ModBlocks.LED_PANEL.get())
-        blockColors.register(LightBlockColor, ModBlocks.SMOOTH_LED_PANEL.get())
-    }
+    fun lights() = arrayOf(ModBlocks.LAMP.get(), ModBlocks.LED_PANEL.get(), ModBlocks.SMOOTH_LED_PANEL.get())
 
-    fun registerItemColors(itemColors: ItemColors) {
-        itemColors.register(LightItemColor, ModBlocks.LAMP.get().asItem())
-        itemColors.register(LightItemColor, ModBlocks.LED_PANEL.get().asItem())
-        itemColors.register(LightItemColor, ModBlocks.SMOOTH_LED_PANEL.get().asItem())
-    }
+    // Only Fabric uses the vanilla registration API. Forge loaders register through their events.
+    @Suppress("DEPRECATION")
+    fun registerBlockColors(blockColors: BlockColors) = blockColors.register(LightBlockColor, *lights())
+
+    @Suppress("DEPRECATION")
+    fun registerItemColors(itemColors: ItemColors) = itemColors.register(LightItemColor, *lights())
 
     @Suppress("UNCHECKED_CAST")
     val EXTRA_BLOCK_ENTITY_RENDERERS: Array<Supplier<BlockEntityType<BlockEntity>>> = arrayOf(
